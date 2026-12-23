@@ -99,6 +99,9 @@ def test_versao_e_a_mesma_em_todos_os_arquivos():
     raiz = Path(__file__).resolve().parents[1]
     assert f'\nversion = "{API_VERSION}"\n' in (raiz / "pyproject.toml").read_text("utf-8")
     assert f"\nversion: {API_VERSION}\n" in (raiz / "CITATION.cff").read_text("utf-8")
+    pagina = (raiz / "docs" / "api.dc.html").read_text("utf-8")
+    assert f"Versão {API_VERSION} ·" in pagina
+    assert f"version: '{API_VERSION}'" in pagina
 
 
 def test_dicionario_documenta_todas_as_colunas():

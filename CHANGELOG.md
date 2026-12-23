@@ -29,6 +29,11 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   nada muda; numa cópia hospedada em outro site, ela passa a usar os arquivos
   da cópia.
 
+### Corrigido
+
+- A documentação interativa (`api.dc.html`) mostrava a versão 1.7.0; agora mostra
+  a atual, e um teste a mantém igual a `API_VERSION`.
+
 ## [1.12.0] - 2026-10-09
 
 ### Adicionado
