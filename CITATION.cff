@@ -13,8 +13,8 @@ identifiers:
     value: 10.5281/zenodo.22145839
     description: DOI conceitual — resolve sempre para a versão mais recente
   - type: doi
-    value: 10.5281/zenodo.23271477
-    description: DOI da versão 1.12.0 (cada release recebe o seu)
+    value: 10.5281/zenodo.25582779
+    description: DOI da versão 1.13.0 (cada release recebe o seu)
 license: MIT
 version: 1.13.0
 date-released: 2026-12-23
