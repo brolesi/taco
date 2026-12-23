@@ -26,17 +26,8 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements-dev.txt
 
-      - name: Lint (ruff)
-        run: ruff check .
-
-      - name: Formatação (ruff format)
-        run: ruff format --check .
-
-      - name: Esquema dos dados (frictionless)
-        run: frictionless validate datapackage.json
-
-      - name: Testes (pytest)
-        run: pytest
+      - name: Lint, formatação, esquema dos dados e testes
+        run: python scripts/verificar.py
 
   docker:
     # Não há Docker na máquina de desenvolvimento: é aqui que o Dockerfile é testado.

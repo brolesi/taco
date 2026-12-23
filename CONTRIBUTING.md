@@ -21,11 +21,10 @@ pip install -r requirements-dev.txt
 1. Crie um branch a partir de `main` (`git checkout -b minha-mudanca`).
 2. Faça as alterações. Se mudar o pipeline, regenere os CSVs com
    `python scripts/process_taco.py` e inclua-os no commit.
-3. Rode o lint e os testes antes de abrir o PR:
+3. Rode as verificações (as mesmas do CI) antes de abrir o PR:
 
    ```bash
-   ruff check .
-   pytest
+   python scripts/verificar.py
    ```
 
 4. Abra um Pull Request descrevendo a motivação da mudança.

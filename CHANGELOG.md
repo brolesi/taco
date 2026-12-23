@@ -10,6 +10,8 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - `taco-api-estatica.zip` publicado junto da API estática
   (<https://brolesi.github.io/taco/taco-api-estatica.zip>): o site inteiro,
   para guardar localmente ou hospedar uma cópia em outro servidor.
+- `scripts/verificar.py`: roda lint, formatação, esquema dos dados e testes num
+  comando só, usado também pelo CI e pelo Claude Code (`.claude/settings.json`).
 
 ### Alterado
 

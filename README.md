@@ -311,10 +311,7 @@ essa ponte — veja
 
 ```bash
 pip install -r requirements-dev.txt
-ruff check .   # lint
-ruff format --check .  # formatação
-frictionless validate datapackage.json  # CSVs x esquema
-pytest         # testes
+python scripts/verificar.py  # lint, formatação, CSVs x esquema e testes
 ```
 
 O CI (GitHub Actions) executa lint, formatação, validação do esquema e testes

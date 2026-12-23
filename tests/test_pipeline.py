@@ -6,7 +6,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from api.main import API_VERSION
+from api.main import (
+    AMINO_ACIDS_COLUMNS,
+    API_VERSION,
+    COMPOSITION_COLUMNS,
+    FATTY_ACIDS_COLUMNS,
+    MEASURE_COLUMNS,
+)
 from scripts.build_sqlite import TABELAS, construir
 from scripts.process_pof import ARQUIVO_SAIDA as POF_ARQUIVO
 from scripts.process_pof import ENTRADA_PADRAO as POF_ENTRADA
@@ -87,3 +93,17 @@ def test_datapackage_acompanha_versao_e_colunas():
     assert pacote["version"] == API_VERSION
     caminhos = {r["path"] for r in pacote["resources"]}
     assert caminhos == {p.relative_to(raiz).as_posix() for p in raiz.glob("data/processed/*/*.csv")}
+
+
+def test_versao_e_a_mesma_em_todos_os_arquivos():
+    raiz = Path(__file__).resolve().parents[1]
+    assert f'\nversion = "{API_VERSION}"\n' in (raiz / "pyproject.toml").read_text("utf-8")
+    assert f"\nversion: {API_VERSION}\n" in (raiz / "CITATION.cff").read_text("utf-8")
+
+
+def test_dicionario_documenta_todas_as_colunas():
+    raiz = Path(__file__).resolve().parents[1]
+    dicionario = (raiz / "docs" / "dicionario-dados.md").read_text(encoding="utf-8")
+    mapas = (COMPOSITION_COLUMNS, FATTY_ACIDS_COLUMNS, AMINO_ACIDS_COLUMNS, MEASURE_COLUMNS)
+    nomes = {nome for mapa in mapas for par in mapa.items() for nome in par}
+    assert [nome for nome in sorted(nomes) if f"`{nome}`" not in dicionario] == []
