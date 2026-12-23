@@ -65,6 +65,8 @@
             "type": "number",
             "description": "Umidade",
             "unit": "%",
+            "infoods": "WATER",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_15377",
             "constraints": {
               "minimum": 0
             }
@@ -74,6 +76,7 @@
             "type": "number",
             "description": "Energia",
             "unit": "kcal",
+            "infoods": "ENERC_KCAL",
             "constraints": {
               "minimum": 0
             }
@@ -83,6 +86,7 @@
             "type": "number",
             "description": "Energia",
             "unit": "kJ",
+            "infoods": "ENERC_KJ",
             "constraints": {
               "minimum": 0
             }
@@ -92,6 +96,8 @@
             "type": "number",
             "description": "Proteína",
             "unit": "g",
+            "infoods": "PROCNT",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_36080",
             "constraints": {
               "minimum": 0
             }
@@ -101,6 +107,8 @@
             "type": "number",
             "description": "Lipídeos totais",
             "unit": "g",
+            "infoods": "FAT",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_18059",
             "constraints": {
               "minimum": 0
             }
@@ -110,6 +118,8 @@
             "type": "number",
             "description": "Colesterol",
             "unit": "mg",
+            "infoods": "CHOLE",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_16113",
             "constraints": {
               "minimum": 0
             }
@@ -118,13 +128,16 @@
             "name": "carboidrato_g",
             "type": "number",
             "description": "Carboidrato total",
-            "unit": "g"
+            "unit": "g",
+            "infoods": "CHOCDF",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_16646"
           },
           {
             "name": "fibra_g",
             "type": "number",
             "description": "Fibra alimentar",
             "unit": "g",
+            "infoods": "FIBTG",
             "constraints": {
               "minimum": 0
             }
@@ -134,6 +147,7 @@
             "type": "number",
             "description": "Cinzas (resíduo mineral)",
             "unit": "g",
+            "infoods": "ASH",
             "constraints": {
               "minimum": 0
             }
@@ -143,6 +157,8 @@
             "type": "number",
             "description": "Cálcio",
             "unit": "mg",
+            "infoods": "CA",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_22984",
             "constraints": {
               "minimum": 0
             }
@@ -152,6 +168,8 @@
             "type": "number",
             "description": "Magnésio",
             "unit": "mg",
+            "infoods": "MG",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_25107",
             "constraints": {
               "minimum": 0
             }
@@ -161,6 +179,8 @@
             "type": "number",
             "description": "Manganês",
             "unit": "mg",
+            "infoods": "MN",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_18291",
             "constraints": {
               "minimum": 0
             }
@@ -170,6 +190,8 @@
             "type": "number",
             "description": "Fósforo",
             "unit": "mg",
+            "infoods": "P",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28659",
             "constraints": {
               "minimum": 0
             }
@@ -179,6 +201,8 @@
             "type": "number",
             "description": "Ferro",
             "unit": "mg",
+            "infoods": "FE",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_18248",
             "constraints": {
               "minimum": 0
             }
@@ -188,6 +212,8 @@
             "type": "number",
             "description": "Sódio",
             "unit": "mg",
+            "infoods": "NA",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26708",
             "constraints": {
               "minimum": 0
             }
@@ -197,6 +223,8 @@
             "type": "number",
             "description": "Potássio",
             "unit": "mg",
+            "infoods": "K",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26216",
             "constraints": {
               "minimum": 0
             }
@@ -206,6 +234,8 @@
             "type": "number",
             "description": "Cobre",
             "unit": "mg",
+            "infoods": "CU",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28694",
             "constraints": {
               "minimum": 0
             }
@@ -215,6 +245,8 @@
             "type": "number",
             "description": "Zinco",
             "unit": "mg",
+            "infoods": "ZN",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27363",
             "constraints": {
               "minimum": 0
             }
@@ -224,6 +256,8 @@
             "type": "number",
             "description": "Retinol",
             "unit": "µg",
+            "infoods": "RETOL",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_50211",
             "constraints": {
               "minimum": 0
             }
@@ -233,6 +267,7 @@
             "type": "number",
             "description": "Equivalente de retinol (RE)",
             "unit": "µg",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_12777",
             "constraints": {
               "minimum": 0
             }
@@ -242,6 +277,8 @@
             "type": "number",
             "description": "Equivalente de atividade de retinol (RAE)",
             "unit": "µg",
+            "infoods": "VITA_RAE",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_12777",
             "constraints": {
               "minimum": 0
             }
@@ -251,6 +288,8 @@
             "type": "number",
             "description": "Tiamina (vitamina B1)",
             "unit": "mg",
+            "infoods": "THIA",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26948",
             "constraints": {
               "minimum": 0
             }
@@ -260,6 +299,8 @@
             "type": "number",
             "description": "Riboflavina (vitamina B2)",
             "unit": "mg",
+            "infoods": "RIBF",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_17015",
             "constraints": {
               "minimum": 0
             }
@@ -269,6 +310,8 @@
             "type": "number",
             "description": "Piridoxina (vitamina B6)",
             "unit": "mg",
+            "infoods": "VITB6A",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27306",
             "constraints": {
               "minimum": 0
             }
@@ -278,6 +321,8 @@
             "type": "number",
             "description": "Niacina (vitamina B3)",
             "unit": "mg",
+            "infoods": "NIA",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_176839",
             "constraints": {
               "minimum": 0
             }
@@ -287,6 +332,8 @@
             "type": "number",
             "description": "Vitamina C",
             "unit": "mg",
+            "infoods": "VITC",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_176783",
             "constraints": {
               "minimum": 0
             }
@@ -353,6 +400,8 @@
             "type": "number",
             "description": "Ácidos graxos saturados totais",
             "unit": "g",
+            "infoods": "FASAT",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26607",
             "constraints": {
               "minimum": 0
             }
@@ -362,6 +411,8 @@
             "type": "number",
             "description": "Monoinsaturados totais",
             "unit": "g",
+            "infoods": "FAMS",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_25413",
             "constraints": {
               "minimum": 0
             }
@@ -371,6 +422,8 @@
             "type": "number",
             "description": "Poli-insaturados totais",
             "unit": "g",
+            "infoods": "FAPU",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26208",
             "constraints": {
               "minimum": 0
             }
@@ -380,6 +433,8 @@
             "type": "number",
             "description": "Láurico (12:0)",
             "unit": "g",
+            "infoods": "F12D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_30805",
             "constraints": {
               "minimum": 0
             }
@@ -389,6 +444,8 @@
             "type": "number",
             "description": "Mirístico (14:0)",
             "unit": "g",
+            "infoods": "F14D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28875",
             "constraints": {
               "minimum": 0
             }
@@ -398,6 +455,8 @@
             "type": "number",
             "description": "Palmítico (16:0)",
             "unit": "g",
+            "infoods": "F16D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_15756",
             "constraints": {
               "minimum": 0
             }
@@ -407,6 +466,8 @@
             "type": "number",
             "description": "Esteárico (18:0)",
             "unit": "g",
+            "infoods": "F18D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28842",
             "constraints": {
               "minimum": 0
             }
@@ -416,6 +477,8 @@
             "type": "number",
             "description": "Araquídico (20:0)",
             "unit": "g",
+            "infoods": "F20D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28822",
             "constraints": {
               "minimum": 0
             }
@@ -425,6 +488,8 @@
             "type": "number",
             "description": "Beênico (22:0)",
             "unit": "g",
+            "infoods": "F22D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28941",
             "constraints": {
               "minimum": 0
             }
@@ -434,6 +499,8 @@
             "type": "number",
             "description": "Lignocérico (24:0)",
             "unit": "g",
+            "infoods": "F24D0",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28866",
             "constraints": {
               "minimum": 0
             }
@@ -443,6 +510,8 @@
             "type": "number",
             "description": "Miristoleico (14:1)",
             "unit": "g",
+            "infoods": "F14D1",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27781",
             "constraints": {
               "minimum": 0
             }
@@ -452,6 +521,8 @@
             "type": "number",
             "description": "Palmitoleico (16:1)",
             "unit": "g",
+            "infoods": "F16D1",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28716",
             "constraints": {
               "minimum": 0
             }
@@ -461,6 +532,8 @@
             "type": "number",
             "description": "Oleico (18:1)",
             "unit": "g",
+            "infoods": "F18D1",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_16196",
             "constraints": {
               "minimum": 0
             }
@@ -470,6 +543,8 @@
             "type": "number",
             "description": "Gadoleico (20:1)",
             "unit": "g",
+            "infoods": "F20D1",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_32419",
             "constraints": {
               "minimum": 0
             }
@@ -479,6 +554,8 @@
             "type": "number",
             "description": "Linoleico (18:2 n-6)",
             "unit": "g",
+            "infoods": "F18D2CN6",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_17351",
             "constraints": {
               "minimum": 0
             }
@@ -488,6 +565,8 @@
             "type": "number",
             "description": "Alfa-linolênico (18:3 n-3)",
             "unit": "g",
+            "infoods": "F18D3CN3",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27432",
             "constraints": {
               "minimum": 0
             }
@@ -497,6 +576,8 @@
             "type": "number",
             "description": "Araquidônico (20:4)",
             "unit": "g",
+            "infoods": "F20D4",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_15843",
             "constraints": {
               "minimum": 0
             }
@@ -506,6 +587,8 @@
             "type": "number",
             "description": "EPA (20:5)",
             "unit": "g",
+            "infoods": "F20D5",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28364",
             "constraints": {
               "minimum": 0
             }
@@ -515,6 +598,8 @@
             "type": "number",
             "description": "DPA (22:5)",
             "unit": "g",
+            "infoods": "F22D5",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_61204",
             "constraints": {
               "minimum": 0
             }
@@ -524,6 +609,8 @@
             "type": "number",
             "description": "DHA (22:6)",
             "unit": "g",
+            "infoods": "F22D6",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28125",
             "constraints": {
               "minimum": 0
             }
@@ -533,6 +620,7 @@
             "type": "number",
             "description": "Trans-oleico (18:1t)",
             "unit": "g",
+            "infoods": "F18D1T",
             "constraints": {
               "minimum": 0
             }
@@ -606,6 +694,8 @@
             "type": "number",
             "description": "Triptofano",
             "unit": "g",
+            "infoods": "TRP",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27897",
             "constraints": {
               "minimum": 0
             }
@@ -615,6 +705,8 @@
             "type": "number",
             "description": "Treonina",
             "unit": "g",
+            "infoods": "THR",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26986",
             "constraints": {
               "minimum": 0
             }
@@ -624,6 +716,8 @@
             "type": "number",
             "description": "Isoleucina",
             "unit": "g",
+            "infoods": "ILE",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_24898",
             "constraints": {
               "minimum": 0
             }
@@ -633,6 +727,8 @@
             "type": "number",
             "description": "Leucina",
             "unit": "g",
+            "infoods": "LEU",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_25017",
             "constraints": {
               "minimum": 0
             }
@@ -642,6 +738,8 @@
             "type": "number",
             "description": "Lisina",
             "unit": "g",
+            "infoods": "LYS",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_25094",
             "constraints": {
               "minimum": 0
             }
@@ -651,6 +749,8 @@
             "type": "number",
             "description": "Metionina",
             "unit": "g",
+            "infoods": "MET",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_16811",
             "constraints": {
               "minimum": 0
             }
@@ -660,6 +760,8 @@
             "type": "number",
             "description": "Cistina",
             "unit": "g",
+            "infoods": "CYS",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_17376",
             "constraints": {
               "minimum": 0
             }
@@ -669,6 +771,8 @@
             "type": "number",
             "description": "Fenilalanina",
             "unit": "g",
+            "infoods": "PHE",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_28044",
             "constraints": {
               "minimum": 0
             }
@@ -678,6 +782,8 @@
             "type": "number",
             "description": "Tirosina",
             "unit": "g",
+            "infoods": "TYR",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_18186",
             "constraints": {
               "minimum": 0
             }
@@ -687,6 +793,8 @@
             "type": "number",
             "description": "Valina",
             "unit": "g",
+            "infoods": "VAL",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27266",
             "constraints": {
               "minimum": 0
             }
@@ -696,6 +804,8 @@
             "type": "number",
             "description": "Arginina",
             "unit": "g",
+            "infoods": "ARG",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_29016",
             "constraints": {
               "minimum": 0
             }
@@ -705,6 +815,8 @@
             "type": "number",
             "description": "Histidina",
             "unit": "g",
+            "infoods": "HIS",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_27570",
             "constraints": {
               "minimum": 0
             }
@@ -714,6 +826,8 @@
             "type": "number",
             "description": "Alanina",
             "unit": "g",
+            "infoods": "ALA",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_16449",
             "constraints": {
               "minimum": 0
             }
@@ -723,6 +837,8 @@
             "type": "number",
             "description": "Ácido aspártico",
             "unit": "g",
+            "infoods": "ASP",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_22660",
             "constraints": {
               "minimum": 0
             }
@@ -732,6 +848,8 @@
             "type": "number",
             "description": "Ácido glutâmico",
             "unit": "g",
+            "infoods": "GLU",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_18237",
             "constraints": {
               "minimum": 0
             }
@@ -741,6 +859,8 @@
             "type": "number",
             "description": "Glicina",
             "unit": "g",
+            "infoods": "GLY",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_15428",
             "constraints": {
               "minimum": 0
             }
@@ -750,6 +870,8 @@
             "type": "number",
             "description": "Prolina",
             "unit": "g",
+            "infoods": "PRO",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_26271",
             "constraints": {
               "minimum": 0
             }
@@ -759,6 +881,8 @@
             "type": "number",
             "description": "Serina",
             "unit": "g",
+            "infoods": "SER",
+            "rdfType": "http://purl.obolibrary.org/obo/CHEBI_17822",
             "constraints": {
               "minimum": 0
             }

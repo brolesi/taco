@@ -146,6 +146,8 @@ DAILY_VALUES = {
 }
 
 TEXT_FIELDS = {"id", "category", "description", "base_name", "preparation", "qualifiers"}
+# Nutrientes comparados em /foods/{id}/substitutes, os de melhor cobertura na TACO.
+SUBSTITUTE_FIELDS = ["energy_kcal", "protein_g", "lipids_g", "carbohydrate_g"]
 VARIANT_FIELDS = ("id", "description", "preparation", "moisture_pct")
 
 # Medidas caseiras da POF/IBGE. Tabela independente da TACO: os códigos de
@@ -260,6 +262,13 @@ def _get_food(food_id: int) -> dict:
     if matches.empty:
         raise HTTPException(status_code=404, detail=f"Food with id {food_id} not found")
     return _row_to_dict(matches.iloc[0])
+
+
+def _same_food(food: dict) -> pd.Series:
+    """Máscara do mesmo alimento em qualquer preparo (`base_name` + `qualifiers`)."""
+    return (df_composition["base_name"] == food["base_name"]) & (
+        df_composition["qualifiers"].fillna("") == (food["qualifiers"] or "")
+    )
 
 
 def _daily_values_pct(valores: dict) -> dict[str, float | None]:
@@ -386,6 +395,7 @@ def root():
             "GET  /measures/types",
             "GET  /foods/{id}",
             "GET  /foods/{id}/variants",
+            "GET  /foods/{id}/substitutes",
             "GET  /foods/{id}/fatty-acids",
             "GET  /foods/{id}/amino-acids",
             "POST /foods/compare",
@@ -663,11 +673,7 @@ def get_food_variants(food_id: int):
     TACO amostra cru e cozido de forma independente, sem fator de rendimento.
     """
     food = _get_food(food_id)
-    irmaos = df_composition[
-        (df_composition["base_name"] == food["base_name"])
-        & (df_composition["qualifiers"].fillna("") == (food["qualifiers"] or ""))
-        & (df_composition["id"] != food_id)
-    ]
+    irmaos = df_composition[_same_food(food) & (df_composition["id"] != food_id)]
     return {
         "id": food_id,
         "base_name": food["base_name"],
@@ -679,6 +685,47 @@ def get_food_variants(food_id: int):
             {k: v for k, v in _row_to_dict(row).items() if k in VARIANT_FIELDS}
             for _, row in irmaos.iterrows()
         ],
+    }
+
+
+@app.get("/foods/{food_id}/substitutes", tags=["foods"])
+def get_food_substitutes(
+    food_id: int,
+    limit: Annotated[int, Query(ge=1, le=50, description="Max items to return")] = 5,
+):
+    """Alimentos da mesma categoria com macronutrientes mais parecidos, por 100 g.
+
+    `distance` é a distância euclidiana entre os `compared_fields`, cada um em %
+    do Valor Diário: 0 é composição igual. Só entram na conta os campos que o
+    alimento tem, e só concorre quem tem todos eles; com menos de dois campos, a
+    lista sai vazia. Outros preparos do mesmo alimento ficam em `/variants`.
+
+    A semelhança é só nutricional: não considera sabor, uso culinário, preparo,
+    alergia nem dieta clínica.
+    """
+    food = _get_food(food_id)
+    campos = [c for c in SUBSTITUTE_FIELDS if food[c] is not None]
+    substitutos = []
+    if len(campos) >= 2:
+        candidatos = df_composition[
+            (df_composition["category"] == food["category"]) & ~_same_food(food)
+        ]
+        diferencas = candidatos[campos].sub([food[c] for c in campos])
+        pct_vd = diferencas.div([DAILY_VALUES[c] for c in campos]) * 100
+        distancias = (pct_vd**2).sum(axis=1, skipna=False) ** 0.5
+        for indice, distancia in distancias.dropna().nsmallest(limit).items():
+            linha = _row_to_dict(df_composition.loc[indice])
+            substitutos.append(
+                {k: linha[k] for k in ("id", "description", *SUBSTITUTE_FIELDS)}
+                | {"distance": round(distancia, 1)}
+            )
+    return {
+        "id": food_id,
+        "description": food["description"],
+        "category": food["category"],
+        **{c: food[c] for c in SUBSTITUTE_FIELDS},
+        "compared_fields": campos,
+        "substitutes": substitutos,
     }
 
 

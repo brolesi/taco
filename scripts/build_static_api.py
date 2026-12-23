@@ -19,7 +19,6 @@ import json
 import logging
 import shutil
 import sys
-import unicodedata
 from pathlib import Path
 
 from api.main import (
@@ -30,22 +29,18 @@ from api.main import (
     df_measures,
     get_category,
     get_food,
+    get_food_substitutes,
     get_food_variants,
     list_categories,
     list_foods,
     list_preparations,
 )
+from scripts.build_rdf import RDF_NOME, gerar_rdf, slug
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[1]
 SAIDA_PADRAO = RAIZ_PROJETO / "dist" / "site"
 # O site inteiro num zip, publicado junto dele, para quem quer hospedar uma cópia.
 ZIP_NOME = "taco-api-estatica.zip"
-
-
-def _slug(texto: str) -> str:
-    """'Bebidas (alcoólicas e não alcoólicas)' -> 'bebidas-alcoolicas-e-nao-alcoolicas'."""
-    limpo = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
-    return "-".join("".join(c if c.isalnum() else " " for c in limpo).split())
 
 
 def _escrever(destino: Path, dados: object) -> None:
@@ -83,12 +78,17 @@ Versão {versao}. Sem servidor, sem chave, sem limite de requisições.</p>
  <li><code><a href="foods/1.json">foods/{{id}}.json</a></code> — composição completa</li>
  <li><code><a href="foods/1/variants.json">foods/{{id}}/variants.json</a></code>
      — outras formas de preparo</li>
+ <li><code><a href="foods/1/substitutes.json">foods/{{id}}/substitutes.json</a></code>
+     — alimentos de composição parecida</li>
  <li><code><a href="categories.json">categories.json</a></code> e
      <code>categories/{{slug}}.json</code></li>
  <li><code><a href="preparations.json">preparations.json</a></code></li>
  <li><code><a href="measures/index.json">measures/index.json</a></code> e
      <code>measures/{{pof_food_id}}.json</code> — medidas caseiras em gramas</li>
 </ul>
+<h3>Dado aberto interligado (RDF)</h3>
+<p><code><a href="{rdf_nome}">{rdf_nome}</a></code> — a TACO em Turtle, com os
+nutrientes ligados ao ChEBI e aos tagnames INFOODS.</p>
 <p>Os códigos da POF são do IBGE e <strong>não</strong> correspondem aos ids da
 TACO; não há equivalência automática entre as duas tabelas.</p>
 <p>Para hospedar uma cópia: <a href="{zip_nome}">{zip_nome}</a> traz este site
@@ -126,11 +126,14 @@ def construir(saida_dir: Path) -> int:
 
     for categoria in list_categories():
         nome = categoria["category"]
-        _escrever(saida_dir / "categories" / f"{_slug(nome)}.json", get_category(nome))
+        _escrever(saida_dir / "categories" / f"{slug(nome)}.json", get_category(nome))
 
     for food_id in ids:
         _escrever(saida_dir / "foods" / f"{food_id}.json", get_food(food_id))
         _escrever(saida_dir / "foods" / str(food_id) / "variants.json", get_food_variants(food_id))
+        _escrever(
+            saida_dir / "foods" / str(food_id) / "substitutes.json", get_food_substitutes(food_id)
+        )
 
     indice_medidas = []
     for pof_id, grupo in df_measures.groupby("pof_food_id"):
@@ -172,14 +175,18 @@ def construir(saida_dir: Path) -> int:
                 "foods.json",
                 "foods/{id}.json",
                 "foods/{id}/variants.json",
+                "foods/{id}/substitutes.json",
                 "measures/index.json",
                 "measures/{pof_food_id}.json",
             ],
         },
     )
 
+    (saida_dir / RDF_NOME).write_text(gerar_rdf(), encoding="utf-8", newline="\n")
     (saida_dir / "index.html").write_text(
-        PAGINA_INICIAL.format(versao=API_VERSION, n_foods=len(ids), zip_nome=ZIP_NOME),
+        PAGINA_INICIAL.format(
+            versao=API_VERSION, n_foods=len(ids), zip_nome=ZIP_NOME, rdf_nome=RDF_NOME
+        ),
         encoding="utf-8",
         newline="\n",
     )

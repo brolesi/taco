@@ -75,7 +75,7 @@
     <div>
       <div style="display: inline-flex; align-items: center; gap: 8px; background: oklch(93% 0.035 170); color: oklch(37% 0.09 170); padding: 6px 12px; border-radius: 100px; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 20px;">
         <span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(46% 0.09 170); display: inline-block;"></span>
-        Versão 1.7.0 · API ativa
+        Versão 1.12.0 · API ativa
       </div>
       <h1 style="font-size: 44px; line-height: 1.08; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.5px;">TACO — API Estática</h1>
       <p style="font-size: 18px; color: oklch(46% 0.01 90); margin: 0 0 28px; max-width: 46ch; text-wrap: pretty;">Dados da Tabela Brasileira de Composição de Alimentos disponíveis de forma simples, aberta e sem servidor.</p>
@@ -439,6 +439,7 @@
 ├── foods/
 │   └── {id}.json                    composição completa do alimento
 │       └── variants.json            outras formas de preparo (foods/{id}/variants.json)
+│       └── substitutes.json         alimentos de composição parecida (foods/{id}/substitutes.json)
 │
 ├── categories.json                  lista de categorias
 │   └── categories/{slug}.json       detalhe de uma categoria
@@ -514,6 +515,7 @@ const NAV_SECTIONS = [
   { id: 'endpoint-foods', label: '— Foods', sub: true },
   { id: 'endpoint-food', label: '— Food', sub: true },
   { id: 'endpoint-variants', label: '— Variants', sub: true },
+  { id: 'endpoint-substitutes', label: '— Substitutes', sub: true },
   { id: 'endpoint-categories', label: '— Categories', sub: true },
   { id: 'endpoint-preparations', label: '— Preparations', sub: true },
   { id: 'endpoint-measures', label: '— Measures', sub: true },
@@ -536,6 +538,7 @@ const ENDPOINTS_META = [
   { id: 'endpoint-foods', path: 'foods.json', description: 'Lista os 597 alimentos da TACO com seus campos de identificação, categoria e composição nutricional.' },
   { id: 'endpoint-food', path: 'foods/{id}.json', description: 'Composição nutricional completa de um alimento específico, por 100 g.', hasParams: true, paramsText: '{id} — identificador numérico do alimento (ex.: 1).' },
   { id: 'endpoint-variants', path: 'foods/{id}/variants.json', description: 'Outras formas de preparo do mesmo alimento base (variações de preparação).', hasParams: true, paramsText: '{id} — identificador numérico do alimento.' },
+  { id: 'endpoint-substitutes', path: 'foods/{id}/substitutes.json', description: 'Os 5 alimentos da mesma categoria com energia e macronutrientes mais parecidos, por 100 g.', hasParams: true, paramsText: '{id} — identificador numérico do alimento.', hasNote: 'Semelhança só nutricional: não considera uso culinário, alergia nem dieta clínica.' },
   { id: 'endpoint-categories', path: 'categories.json', description: 'Lista as categorias de alimentos e a quantidade de alimentos em cada uma.' },
   { id: 'endpoint-categories-slug', path: 'categories/{slug}.json', description: 'Detalhe de uma categoria específica.', hasParams: true, paramsText: '{slug} — identificador textual da categoria (ver categories.json).' },
   { id: 'endpoint-preparations', path: 'preparations.json', description: 'Lista as preparações (formas de preparo) reconhecidas pela base de dados.' },
@@ -544,10 +547,10 @@ const ENDPOINTS_META = [
 ];
 
 const REAL_INDEX_JSON = JSON.stringify({
-  name: 'TACO Nutritional Data API (static)', version: '1.7.0',
+  name: 'TACO Nutritional Data API (static)', version: '1.12.0',
   description: 'Brazilian Table of Food Composition (TACO) served as static JSON',
   total_foods: 597, total_measures: 11801, source: 'https://github.com/brolesi/taco',
-  endpoints: ['coverage.json','categories.json','categories/{slug}.json','preparations.json','foods.json','foods/{id}.json','foods/{id}/variants.json','measures/index.json','measures/{pof_food_id}.json']
+  endpoints: ['coverage.json','categories.json','categories/{slug}.json','preparations.json','foods.json','foods/{id}.json','foods/{id}/variants.json','foods/{id}/substitutes.json','measures/index.json','measures/{pof_food_id}.json']
 }, null, 2);
 
 const REAL_FOOD_1_JSON = JSON.stringify({
@@ -703,6 +706,7 @@ class Component extends DCLogic {
       { key: 'foods', label: 'foods.json — lista de alimentos', build: () => 'foods.json' },
       { key: 'food', label: 'foods/{id}.json — alimento específico', needsParam: true, paramLabel: 'id do alimento', build: (p) => 'foods/' + p + '.json' },
       { key: 'variants', label: 'foods/{id}/variants.json — variações', needsParam: true, paramLabel: 'id do alimento', build: (p) => 'foods/' + p + '/variants.json' },
+      { key: 'substitutes', label: 'foods/{id}/substitutes.json — substitutos', needsParam: true, paramLabel: 'id do alimento', build: (p) => 'foods/' + p + '/substitutes.json' },
       { key: 'categories', label: 'categories.json — categorias', build: () => 'categories.json' },
       { key: 'categorySlug', label: 'categories/{slug}.json — categoria', needsParam: true, paramLabel: 'slug da categoria', build: (p) => 'categories/' + p + '.json' },
       { key: 'preparations', label: 'preparations.json — preparações', build: () => 'preparations.json' },
@@ -749,6 +753,7 @@ class Component extends DCLogic {
       'endpoint-foods': REAL_FOODS_JSON,
       'endpoint-food': REAL_FOOD_1_JSON,
       'endpoint-variants': '// Array de variações do alimento (estrutura ao vivo em GET foods/1/variants.json).\n// Explore no Playground abaixo.',
+      'endpoint-substitutes': '// Substitutos por proximidade nutricional (estrutura ao vivo em GET foods/1/substitutes.json).\n// Explore no Playground abaixo.',
       'endpoint-categories': REAL_CATEGORIES_JSON,
       'endpoint-categories-slug': '// Detalhe da categoria (estrutura ao vivo).\n// Explore no Playground abaixo.',
       'endpoint-preparations': '// Lista de preparações (estrutura ao vivo).\n// Explore na seção Preparações ou no Playground.',

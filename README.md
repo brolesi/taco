@@ -199,7 +199,7 @@ curl https://brolesi.github.io/taco/coverage.json
 ```
 
 O site inteiro também sai num zip,
-<https://brolesi.github.io/taco/taco-api-estatica.zip> (~1,2 MB), para guardar
+<https://brolesi.github.io/taco/taco-api-estatica.zip> (~1,6 MB), para guardar
 localmente ou hospedar uma cópia: os links são relativos, então basta
 descompactar em qualquer pasta de um servidor web, inclusive a documentação
 interativa.
@@ -252,6 +252,7 @@ Os nomes de campo da API estão mapeados no
 | GET    | `/foods?sort=-iron_mg&min_value=&max_value=`          | Ranking por nutriente (`-` = decrescente), com faixa opcional de valor             |
 | GET    | `/foods/{id}`                                         | Composição completa de um alimento (`?daily_values=true` adiciona o %VD)           |
 | GET    | `/foods/{id}/variants`                                | O mesmo alimento em outras formas de preparo                                       |
+| GET    | `/foods/{id}/substitutes?limit=`                      | Alimentos da mesma categoria com macronutrientes mais parecidos                    |
 | GET    | `/foods/{id}/fatty-acids`                             | Perfil de ácidos graxos                                                            |
 | GET    | `/foods/{id}/amino-acids`                             | Perfil de aminoácidos                                                              |
 | POST   | `/foods/compare`                                      | Compara a composição de 2+ alimentos                                               |
@@ -284,6 +285,19 @@ um arquivo só — para consultar em SQL sem instalar Python nem subir a API:
 ```sql
 SELECT descricao, ferro_mg FROM taco_composicao
 WHERE preparo = 'cozido' ORDER BY ferro_mg DESC LIMIT 5;
+```
+
+A TACO também é publicada como **dado aberto interligado (RDF)** em
+<https://brolesi.github.io/taco/taco.ttl>, com os nutrientes ligados ao
+[ChEBI](https://www.ebi.ac.uk/chebi/) e aos tagnames INFOODS
+([detalhes](docs/dicionario-dados.md#dado-aberto-interligado-rdf)):
+
+```sparql
+PREFIX taco: <https://brolesi.github.io/taco/taco.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nome ?ferro WHERE {
+  ?a a taco:Alimento ; rdfs:label ?nome ; taco:ferro_mg ?ferro .
+} ORDER BY DESC(?ferro) LIMIT 5
 ```
 
 O [`datapackage.json`](datapackage.json) descreve os quatro CSVs no padrão
