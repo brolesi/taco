@@ -7,6 +7,15 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- `GET /foods/{id}/substitutes` (e `foods/{id}/substitutes.json` na API
+  estática): alimentos da mesma categoria com energia e macronutrientes mais
+  parecidos. A semelhança é só nutricional; ressalvas no dicionário de dados.
+- `taco.ttl`, publicado junto da API estática
+  (<https://brolesi.github.io/taco/taco.ttl>): a TACO como dado aberto
+  interligado (RDF), com os nutrientes ligados ao ChEBI, aos tagnames INFOODS e
+  às unidades do QUDT.
+- `datapackage.json`: chaves `rdfType` (ChEBI) e `infoods` nas colunas de
+  nutrientes.
 - `taco-api-estatica.zip` publicado junto da API estática
   (<https://brolesi.github.io/taco/taco-api-estatica.zip>): o site inteiro,
   para guardar localmente ou hospedar uma cópia em outro servidor.

@@ -318,3 +318,36 @@ def test_valores_diarios_na_soma():
     assert body["daily_values_pct"]["energy_kcal"] == round(
         body["total_nutrients"]["energy_kcal"] / 2000 * 100, 1
     )
+
+
+def test_substitutos_da_mesma_categoria_por_proximidade():
+    body = client.get("/foods/561/substitutes", params={"limit": 10}).json()
+    substitutos = body["substitutes"]
+    assert len(substitutos) == 10
+    distancias = [s["distance"] for s in substitutos]
+    assert distancias == sorted(distancias)
+    leguminosas = client.get("/categories/Leguminosas e derivados").json()["foods"]
+    ids = {s["id"] for s in substitutos}
+    assert ids <= {f["id"] for f in leguminosas}
+    # O próprio alimento e seus outros preparos ficam em /variants.
+    variantes = client.get("/foods/561/variants").json()["variants"]
+    assert not ids & {561, *(v["id"] for v in variantes)}
+
+    s = substitutos[0]
+    vdr = {"energy_kcal": 2000, "protein_g": 50, "lipids_g": 65, "carbohydrate_g": 300}
+    esperado = sum(((s[c] - body[c]) / v * 100) ** 2 for c, v in vdr.items()) ** 0.5
+    assert s["distance"] == round(esperado, 1)
+
+
+def test_substitutos_com_dado_parcial():
+    # Óleo não tem proteína nem carboidrato na TACO: compara só o que há.
+    azeite = client.get("/foods/260/substitutes").json()
+    assert azeite["compared_fields"] == ["energy_kcal", "lipids_g"]
+    assert azeite["substitutes"][0]["distance"] == 0
+    # Leite integral não tem nenhum macronutriente: não há o que comparar.
+    assert client.get("/foods/458/substitutes").json()["substitutes"] == []
+
+
+def test_substitutos_erros():
+    assert client.get("/foods/99999/substitutes").status_code == 404
+    assert client.get("/foods/1/substitutes", params={"limit": 0}).status_code == 422

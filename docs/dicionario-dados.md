@@ -193,6 +193,54 @@ Não é o %VD de um rótulo, e há três diferenças a conhecer:
 Nutriente sem dado sai `null`, nunca 0%. O traço (`1e-05`) vira `0.0`. Na
 soma, o %VD herda a ressalva de `missing_values`: é sobre um total parcial.
 
+## Substitutos por proximidade nutricional
+
+`GET /foods/{id}/substitutes` devolve os alimentos da **mesma categoria** mais
+próximos em `energy_kcal`, `protein_g`, `lipids_g` e `carbohydrate_g`, por
+100 g. `distance` é a distância euclidiana com cada diferença expressa em % do
+Valor Diário (tabela acima): 0 é composição igual.
+
+- **É semelhança nutricional, não recomendação**: não considera sabor, uso
+  culinário, alergia nem dieta clínica, e pode sugerir um alimento cru para um
+  cozido. Vitaminas, minerais e fibra também não entram na conta.
+- **Categoria**: sem esse limite, a conta aproximaria feijão cozido de shoyu e
+  batata de laranja. O custo é perder trocas entre categorias (arroz por
+  mandioca, por exemplo).
+- **Dado ausente**: `compared_fields` informa o que foi comparado. Óleos e
+  azeites não têm proteína nem carboidrato na TACO e são comparados só por
+  energia e lipídeos. Com menos de dois campos (leite integral, sal), a lista
+  sai vazia.
+- Outros preparos do mesmo alimento ficam em `/foods/{id}/variants`.
+
+## Dado aberto interligado (RDF)
+
+<https://brolesi.github.io/taco/taco.ttl> traz as três tabelas da TACO em
+Turtle, geradas por [`scripts/build_rdf.py`](../scripts/build_rdf.py) a cada
+publicação do site. Os identificadores usam `#` e resolvem para o próprio
+arquivo:
+
+| URI (`https://brolesi.github.io/taco/taco.ttl#…`) | O que é |
+|---|---|
+| `alimento-561` | Alimento, pelo `numero_alimento` |
+| `categoria-cereais-e-derivados` | Categoria (`skos:Concept`) |
+| `ferro_mg` | Propriedade com o mesmo nome da coluna do CSV |
+
+Cada nutriente traz a unidade (`qudt:hasUnit`, sempre por 100 g), o tagname
+INFOODS (`skos:notation`) e a substância no ChEBI (`dcterms:subject`). Os dois
+mapeamentos são mantidos no `datapackage.json`, nas chaves `infoods` e
+`rdfType`. Os valores têm 5 casas decimais, como na API: traço é `0.00001`, e
+nutriente não analisado não tem tripla.
+
+Ficam sem ligação, em vez de forçar uma aproximada:
+
+- **ChEBI**: energia, fibra e cinzas (não são uma substância) e os ácidos
+  graxos trans (a coluna não identifica o isômero).
+- **INFOODS**: `RE_mcg` e `c18_2t_g`, sem tagname confirmado na fonte
+  consultada (tabela de nutrientes da USDA).
+- **Alimentos**: apenas a classe `Alimento` é ligada à FoodOn (*food product*).
+  Ligar cada um dos 597 exigiria curadoria manual, pelo mesmo motivo da POF
+  (abaixo): nome parecido não garante mesma variedade e preparo.
+
 ## Cobertura dos dados
 
 A TACO não analisou todos os nutrientes em todos os alimentos. Saber o que

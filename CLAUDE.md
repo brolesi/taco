@@ -65,6 +65,12 @@ variedade e preparo).
 **não** é versionado (está no `.gitignore`): é gerado e anexado a cada release
 pelo workflow `.github/workflows/release.yml`.
 
+`scripts/build_rdf.py` gera `taco.ttl` (RDF), publicado no GitHub Pages pelo
+`scripts/build_static_api.py` e também não versionado. O vocabulário sai do
+`datapackage.json` (`unit`, `rdfType` = ChEBI, `infoods`): coluna nova de
+nutriente ganha esses campos lá. As URIs (`taco.ttl#...`) são públicas — não
+renomear. Confira o identificador na fonte e, na dúvida, deixe sem ligação.
+
 ### Regras de domínio não óbvias
 
 - **Categoria dos alimentos**: derivada das linhas separadoras das abas da
