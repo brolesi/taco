@@ -5,6 +5,8 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-23
+
 ### Adicionado
 
 - `GET /foods/{id}/substitutes` (e `foods/{id}/substitutes.json` na API
@@ -268,7 +270,8 @@ endpoints referem-se ao protótipo anterior, que não chegou a ser versionado.
   pipeline de processamento (`notebooks/01-process-taco.py`) e CSVs
   normalizados em `data/processed/taco/`. A API REST só veio na 1.1.0.
 
-[Unreleased]: https://github.com/brolesi/taco/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/brolesi/taco/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/brolesi/taco/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/brolesi/taco/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/brolesi/taco/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/brolesi/taco/compare/v1.9.0...v1.10.0
