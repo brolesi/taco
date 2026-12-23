@@ -10,6 +10,7 @@ Anaconda em `C:\Users\suzan\anaconda3\python.exe -m venv .venv` e instale
 `requirements-dev.txt`).
 
 ```powershell
+.venv\Scripts\python.exe scripts\verificar.py            # tudo o que o CI verifica, em paralelo
 .venv\Scripts\python.exe -m pytest                       # todos os testes
 .venv\Scripts\python.exe -m pytest tests/test_api.py::test_get_food  # um teste
 .venv\Scripts\python.exe -m ruff check .                 # lint (CI falha se não passar)
@@ -19,10 +20,15 @@ Anaconda em `C:\Users\suzan\anaconda3\python.exe -m venv .venv` e instale
 .venv\Scripts\python.exe -m uvicorn api.main:app --reload  # sobe a API (ou run.bat)
 ```
 
-O CI (`.github/workflows/ci.yml`) roda `ruff check .`, `ruff format --check .`,
-`frictionless validate datapackage.json` e `pytest` em cada push/PR para `main`.
+O CI (`.github/workflows/ci.yml`) roda `scripts/verificar.py` (`ruff check .`,
+`ruff format --check .`, `frictionless validate datapackage.json` e `pytest`) em
+cada push/PR para `main`. Verificação nova entra em `VERIFICACOES`, não no workflow.
 Configuração de ruff/pytest em `pyproject.toml` (linha de 100 chars;
 `pythonpath = ["."]` é o que permite `from api.main import app` nos testes).
+
+`.claude/settings.json` nega edição direta em `data/raw/` e `data/processed/` e
+roda o mesmo script ao fim de cada turno do Claude Code em que algum arquivo
+mudou; se falhar, corrija a causa. Abra a sessão na raiz do repositório.
 
 ## Arquitetura
 
