@@ -3,6 +3,7 @@
 [![CI](https://github.com/brolesi/taco/actions/workflows/ci.yml/badge.svg)](https://github.com/brolesi/taco/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22145839.svg)](https://doi.org/10.5281/zenodo.22145839)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/brolesi/taco/blob/main/notebooks/taco_colab.ipynb)
 
 Dados normalizados e API REST da **Tabela Brasileira de Composição de Alimentos
 (TACO, 4ª edição, NEPA/UNICAMP)**, acompanhados de fontes complementares
@@ -28,6 +29,7 @@ taco/
 │   └── processed/         # CSVs canônicos gerados pelos pipelines (taco/, pof/)
 ├── docs/                 # Dicionário de dados
 ├── datapackage.json      # Esquema dos CSVs (Frictionless Data)
+├── notebooks/            # Exemplo de uso em pandas (Google Colab)
 ├── references/           # Documentos originais (PDFs) e guia de normalização
 ├── scripts/              # Pipelines de processamento (TACO e POF)
 └── tests/                # Testes da API
@@ -188,6 +190,10 @@ pip install -r requirements.txt
 ```
 
 ### Consultar sem instalar nada
+
+Para explorar os dados em Python pelo navegador, abra o
+[notebook no Google Colab](https://colab.research.google.com/github/brolesi/taco/blob/main/notebooks/taco_colab.ipynb):
+busca, ranking, soma de uma refeição e os cuidados com traço e dado ausente.
 
 Toda a TACO também é publicada como **JSON estático** em
 <https://brolesi.github.io/taco/> — mesmo conteúdo da API, servido por CDN, sem
