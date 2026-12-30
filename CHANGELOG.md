@@ -5,6 +5,12 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `notebooks/taco_colab.ipynb`: exemplo de uso dos CSVs em pandas, que abre no
+  Google Colab sem instalar nada. Os testes executam as células e conferem que a
+  tag dos dados acompanha `API_VERSION`.
+
 ## [1.13.0] - 2026-12-23
 
 ### Adicionado

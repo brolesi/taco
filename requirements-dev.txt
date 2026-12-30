@@ -5,3 +5,4 @@ httpx>=0.29.0  # requerido pelo TestClient do FastAPI
 ruff>=0.17.6
 frictionless>=5.21.0  # valida datapackage.json no CI
 rdflib>=7.0.0  # lê o taco.ttl nos testes
+matplotlib>=3.10  # gráfico do notebook, executado nos testes
